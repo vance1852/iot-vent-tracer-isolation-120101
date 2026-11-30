@@ -1,0 +1,177 @@
+{
+  "limits": {
+    "refSettle": 3,
+    "purgeSec": 13,
+    "channelSlots": 1,
+    "maxPulses": 3,
+    "detectFloor": 2,
+    "shapeNoise": 1
+  },
+  "runs": [
+    {
+      "id": "r1",
+      "span": [
+        5,
+        22
+      ],
+      "speed": "slow"
+    },
+    {
+      "id": "r2",
+      "span": [
+        22,
+        43
+      ],
+      "speed": "slow"
+    },
+    {
+      "id": "r3",
+      "span": [
+        41,
+        59
+      ],
+      "speed": "slow"
+    }
+  ],
+  "decay": {
+    "slow": [
+      [
+        5,
+        0.48,
+        0.8
+      ],
+      [
+        10,
+        0.18,
+        0.51
+      ],
+      [
+        20,
+        0.02,
+        0.17
+      ]
+    ]
+  },
+  "events": [
+    {
+      "device": "damper",
+      "kind": "contact",
+      "tick": 5,
+      "route": "bothReturn"
+    },
+    {
+      "device": "injector",
+      "kind": "injected",
+      "tick": 11,
+      "run": "r1",
+      "id": "p1",
+      "shape": [
+        5,
+        9,
+        4
+      ],
+      "leg": "A"
+    },
+    {
+      "device": "common",
+      "kind": "frame",
+      "tick": 19,
+      "concentration": 14
+    },
+    {
+      "device": "damper",
+      "kind": "command",
+      "tick": 22,
+      "route": "BBypass"
+    },
+    {
+      "device": "injector",
+      "kind": "pulseWanted",
+      "tick": 25,
+      "run": "r2",
+      "id": "p2",
+      "leg": "B"
+    },
+    {
+      "device": "ref",
+      "kind": "refLocation",
+      "tick": 26,
+      "location": "B"
+    },
+    {
+      "device": "B",
+      "kind": "frame",
+      "tick": 27,
+      "concentration": 10
+    },
+    {
+      "device": "damper",
+      "kind": "contact",
+      "tick": 29,
+      "route": "BBypass"
+    },
+    {
+      "device": "injector",
+      "kind": "injected",
+      "tick": 28,
+      "run": "r2",
+      "id": "p2",
+      "shape": [
+        2,
+        1
+      ],
+      "leg": "B"
+    },
+    {
+      "device": "ref",
+      "kind": "frame",
+      "tick": 30,
+      "location": "B",
+      "concentration": 3
+    },
+    {
+      "device": "B",
+      "kind": "frame",
+      "tick": 31,
+      "concentration": 3
+    },
+    {
+      "device": "common",
+      "kind": "frame",
+      "tick": 37,
+      "concentration": 4
+    },
+    {
+      "device": "injector",
+      "kind": "injected",
+      "tick": 44,
+      "run": "r3",
+      "id": "p3",
+      "shape": [
+        7,
+        3,
+        6
+      ],
+      "leg": "A"
+    },
+    {
+      "device": "ref",
+      "kind": "refLocation",
+      "tick": 41,
+      "location": "common"
+    },
+    {
+      "device": "ref",
+      "kind": "frame",
+      "tick": 49,
+      "location": "common",
+      "concentration": 5
+    },
+    {
+      "device": "A",
+      "kind": "frame",
+      "tick": 49,
+      "concentration": 2
+    }
+  ]
+}
